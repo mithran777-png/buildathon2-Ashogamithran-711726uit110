@@ -33,3 +33,31 @@ maths = col1.number_input("Maths", min_value=0, max_value=100, value=80)
 #         then: st.bar_chart(data, x="Subject", y="Marks")
 
 # TODO 5 (extra): if the average is 75 or more, show st.success("🏆 Distinction!").
+import streamlit as st
+
+st.title("📊 Marks Table")
+
+# Three columns for marks
+col1, col2, col3 = st.columns(3)
+
+maths = col1.number_input("Maths", min_value=0, max_value=100, value=80, key="maths")
+
+physics = col2.number_input("Physics", min_value=0, max_value=100, value=75, key="physics")
+
+chemistry = col3.number_input("Chemistry", min_value=0, max_value=100, value=85, key="chemistry")
+# Calculate average
+average = (maths + physics + chemistry) / 3
+
+# Display average
+st.metric("Average Marks", f"{average:.2f}")
+
+# Display bar chart
+st.subheader("Subject-wise Marks")
+
+marks = {
+    "Maths": maths,
+    "Physics": physics,
+    "Chemistry": chemistry
+}
+
+st.bar_chart(marks)
