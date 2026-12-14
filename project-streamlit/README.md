@@ -1,28 +1,34 @@
-# 🚀 Project Name
+streamlit
+import streamlit as st
 
-> **One sentence:** what does it do, and who is it for?
+st.set_page_config(page_title="Student Marks", page_icon="📚")
 
-**Tool:** Streamlit · **Made by:** Your Name (Register No.) · **Event:** Buildathon 2
+st.title("📚 Student Marks Management")
+st.write("Enter student details and marks.")
 
-## ✨ Features
-- Feature 1
-- Feature 2
-- Feature 3
+name = st.text_input("Student Name")
+roll_no = st.text_input("Roll Number")
 
-## ▶️ How to run
-```powershell
-# Install the library this project needs
-pip install -r requirements.txt
+st.subheader("Enter Subject Marks")
 
-# Start the app (opens in the browser)
-streamlit run app.py
-```
+maths = st.number_input("Maths", min_value=0, max_value=100, step=1, key="maths")
+python = st.number_input("Python", min_value=0, max_value=100, step=1, key="python")
+english = st.number_input("English", min_value=0, max_value=100, step=1, key="english")
 
-## 📸 Screenshot
-![screenshot](screenshot.png)
+if st.button("Calculate Result"):
+    if name and roll_no:
+        total = maths + python + english
+        average = total / 3
 
-## 🧠 What I learned
-- ...
+        st.success("Student Details Submitted!")
+        st.write("Student Name:", name)
+        st.write("Roll Number:", roll_no)
+        st.write("Total Marks:", total)
+        st.write("Average:", round(average, 2))
 
-## 🔮 What I'd add next
-- ...
+        if average >= 50:
+            st.success("Result: PASS")
+        else:
+            st.error("Result: FAIL")
+    else:
+        st.warning("Please enter student name and roll number.")
